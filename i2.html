@@ -1,0 +1,584 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HydroSolutions | Fire Safety Consulting</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:#020617;
+z-index:1000;
+}
+
+.nav-inner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo{
+font-size:22px;
+font-weight:700;
+color:#38bdf8;
+}
+
+.logo i{
+color:#ef4444;
+margin-right:6px;
+}
+
+nav ul{
+display:flex;
+gap:28px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.7)),
+url("https://images.unsplash.com/photo-1581092160607-ee22731b7d4f");
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:25px;
+}
+
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+/* BUTTONS */
+
+.btn{
+display:inline-block;
+padding:12px 26px;
+background:#38bdf8;
+color:black;
+border-radius:30px;
+font-weight:600;
+text-decoration:none;
+}
+
+.btn-outline{
+background:transparent;
+border:2px solid #38bdf8;
+color:#38bdf8;
+}
+
+/* SPRINKLER ANIMATION */
+
+.sprinkler-animation{
+margin-top:40px;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.sprinkler-head{
+font-size:40px;
+color:#38bdf8;
+margin-bottom:10px;
+}
+
+.water-drop{
+width:8px;
+height:8px;
+background:#38bdf8;
+border-radius:50%;
+position:absolute;
+animation:drop 1.5s infinite;
+}
+
+.drop1{animation-delay:0s;}
+.drop2{animation-delay:.5s;}
+.drop3{animation-delay:1s;}
+
+@keyframes drop{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(80px);opacity:0;}
+}
+
+/* SECTIONS */
+
+section{
+padding:100px 0;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:36px;
+}
+
+/* CARDS */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:#1e293b;
+padding:30px;
+border-radius:12px;
+}
+
+/* STATS */
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:30px;
+text-align:center;
+}
+
+.stat-card{
+background:#1e293b;
+padding:30px;
+border-radius:12px;
+}
+
+.stat-card h3{
+font-size:40px;
+color:#38bdf8;
+}
+
+/* DIAGRAM */
+
+.diagram{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.diagram-box{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+text-align:center;
+min-width:130px;
+}
+
+.diagram-box i{
+font-size:24px;
+color:#38bdf8;
+}
+
+.arrow{
+font-size:22px;
+color:#38bdf8;
+}
+
+/* TEAM */
+
+.member{
+background:#1e293b;
+padding:25px;
+border-radius:12px;
+text-align:center;
+}
+
+.member img{
+width:100%;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.portfolio-btn{
+margin-top:10px;
+display:inline-block;
+padding:8px 16px;
+background:#38bdf8;
+color:black;
+border-radius:20px;
+text-decoration:none;
+}
+
+/* CONTACT */
+
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:none;
+border-radius:6px;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+background:#020617;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container nav-inner">
+
+<div class="logo">
+<i class="fa-solid fa-fire-extinguisher"></i>HydroSolutions
+</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#team">Team</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<h1>HydroSolutions</h1>
+<p>Advanced Fire Safety Consulting for Buildings & Infrastructure</p>
+
+<div class="hero-buttons">
+<a class="btn" href="#projects">See Projects</a>
+<a class="btn btn-outline" href="#contact">Consult Now</a>
+</div>
+
+<div class="sprinkler-animation">
+<div class="sprinkler-head"><i class="fa-solid fa-faucet-drip"></i></div>
+<div class="water-drop drop1"></div>
+<div class="water-drop drop2"></div>
+<div class="water-drop drop3"></div>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container reveal">
+
+<div class="section-title">
+<h2>About HydroSolutions</h2>
+</div>
+
+<p style="text-align:center; max-width:800px; margin:auto;">
+HydroSolutions is a fire safety consulting startup founded by students of
+Sipna Engineering College, Amravati and supported by Sant Gadge Baba Amravati University.
+The company focuses on designing modern fire protection systems for buildings and infrastructure.
+</p>
+
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+<div class="container reveal">
+
+<div class="section-title">
+<h2>Our Services</h2>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Fire Safety Consulting</h3>
+<p>Risk analysis and fire safety planning for buildings and industries.</p>
+</div>
+
+<div class="card">
+<h3>Fire System Design</h3>
+<p>Design of hydrant networks, sprinkler systems and alarms.</p>
+</div>
+
+<div class="card">
+<h3>Infrastructure Safety</h3>
+<p>Safety planning for commercial buildings and infrastructure.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container reveal">
+
+<div class="section-title">
+<h2>Projects</h2>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Commercial Building Fire Plan</h3>
+<p>Design of hydrant and sprinkler layout for multi-story buildings.</p>
+</div>
+
+<div class="card">
+<h3>Industrial Fire Risk Assessment</h3>
+<p>Hazard analysis and safety planning for industrial plants.</p>
+</div>
+
+<div class="card">
+<h3>Campus Fire Safety Audit</h3>
+<p>Inspection and safety system planning for educational campuses.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- STATS -->
+
+<section>
+<div class="container reveal">
+
+<div class="section-title">
+<h2>HydroSolutions Impact</h2>
+</div>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+<h3>25+</h3>
+<p>Safety Audits</p>
+</div>
+
+<div class="stat-card">
+<h3>12+</h3>
+<p>Fire System Designs</p>
+</div>
+
+<div class="stat-card">
+<h3>8+</h3>
+<p>Infrastructure Projects</p>
+</div>
+
+<div class="stat-card">
+<h3>100%</h3>
+<p>Safety Commitment</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- FIRE SYSTEM DIAGRAM -->
+
+<section>
+<div class="container reveal">
+
+<div class="section-title">
+<h2>Fire Protection System</h2>
+</div>
+
+<div class="diagram">
+
+<div class="diagram-box">
+<i class="fa-solid fa-water"></i>
+<p>Water Tank</p>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="diagram-box">
+<i class="fa-solid fa-gears"></i>
+<p>Fire Pump</p>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="diagram-box">
+<i class="fa-solid fa-fire-extinguisher"></i>
+<p>Hydrant System</p>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="diagram-box">
+<i class="fa-solid fa-bell"></i>
+<p>Fire Alarm</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- TEAM -->
+
+<section id="team">
+<div class="container reveal">
+
+<div class="section-title">
+<h2>Founding Team</h2>
+</div>
+
+<div class="grid">
+
+<div class="member">
+<img src="https://randomuser.me/api/portraits/men/1.jpg">
+<h3>Ram Kaithwas</h3>
+<p>CEO & Lead Systems Architect</p>
+<a class="portfolio-btn" href="https://ramjianonmyous.github.io/My_Portfolio/" target="_blank">View Portfolio</a>
+</div>
+
+<div class="member">
+<img src="https://randomuser.me/api/portraits/men/2.jpg">
+<h3>Shrihit</h3>
+<p>Operations & Project Management Lead</p>
+</div>
+
+<div class="member">
+<img src="https://randomuser.me/api/portraits/men/3.jpg">
+<h3>Harshal</h3>
+<p>Fire Protection Design Engineer</p>
+</div>
+
+<div class="member">
+<img src="https://randomuser.me/api/portraits/men/4.jpg">
+<h3>Shivam</h3>
+<p>Safety Analysis Specialist</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container reveal">
+
+<div class="section-title">
+<h2>Contact Us</h2>
+</div>
+
+<form class="contact-form" style="max-width:600px;margin:auto;">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Email">
+<textarea rows="5" placeholder="Message"></textarea>
+<button class="btn">Send Message</button>
+</form>
+
+</div>
+</section>
+
+<footer>
+© 2026 HydroSolutions | Fire Safety Consulting Firm
+</footer>
+
+<script>
+
+function reveal(){
+var reveals=document.querySelectorAll(".reveal");
+
+for(var i=0;i<reveals.length;i++){
+
+var windowHeight=window.innerHeight;
+var elementTop=reveals[i].getBoundingClientRect().top;
+var visible=150;
+
+if(elementTop < windowHeight - visible){
+reveals[i].classList.add("active");
+}
+
+}
+}
+
+window.addEventListener("scroll", reveal);
+
+</script>
+
+</body>
+</html>
+```
